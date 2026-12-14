@@ -78,8 +78,8 @@ public sealed class AutotouchClientTests
     public async Task AuthCheckAsync_SendsHeadersAndParsesResponse()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson("""
         {
@@ -115,8 +115,8 @@ public sealed class AutotouchClientTests
     public async Task UnauthorizedResponse_ThrowsAutotouchAuthException()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson(
             """{"detail":"Invalid API key"}""",
@@ -136,8 +136,8 @@ public sealed class AutotouchClientTests
     public async Task ValidationErrorResponse_ThrowsAutotouchApiExceptionWithFormattedDetails()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson(
             """{"detail":[{"loc":["body","employee_count"],"msg":"Input should be a valid string"}]}""",
@@ -156,8 +156,8 @@ public sealed class AutotouchClientTests
     public async Task NotFoundResponse_SetsIsNotFound()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson("""{"detail":"Lead not found"}""", HttpStatusCode.NotFound);
 
@@ -170,8 +170,8 @@ public sealed class AutotouchClientTests
     public async Task LeadsCrudAndContactChannels_WorkEndToEnd()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         // 1. Create
         handler.EnqueueJson("""
@@ -281,8 +281,8 @@ public sealed class AutotouchClientTests
     public async Task LeadsAddContactChannels_ThrowsWhenEmpty()
     {
         var (client, _, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         await Assert.ThrowsAsync<ArgumentException>(() =>
             client.Leads.AddContactChannelsAsync("lead_1", new ContactChannelsRequest()));
@@ -292,8 +292,8 @@ public sealed class AutotouchClientTests
     public async Task LeadsQueryAndUpsertByEmail_UpdatesExistingLeadMatchedInEmailAddresses()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson("""
         {
@@ -340,8 +340,8 @@ public sealed class AutotouchClientTests
     public async Task LeadsUpsertByEmail_CreatesNewLeadWhenNoMatchFound()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson("""{"leads":[],"has_more":false}""");
         handler.EnqueueJson("""{"id":"lead_new","email":"new@acme.com","title":"Head of Sales"}""");
@@ -365,8 +365,8 @@ public sealed class AutotouchClientTests
     public async Task LeadsDeleteAsync_SendsCanonicalSelectionPayload()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         handler.EnqueueJson("""{"success":true,"deleted_count":2}""");
 
@@ -390,8 +390,8 @@ public sealed class AutotouchClientTests
     public async Task CompaniesCrudQueryAndDelete_WorkEndToEnd()
     {
         var (client, handler, httpClient) = CreateTestClient();
-        using var _ = httpClient;
-        using var __ = client;
+        using var httpDisposable = httpClient;
+        using var clientDisposable = client;
 
         // 1. Create
         handler.EnqueueJson("""
