@@ -1,0 +1,11 @@
+bin/
+obj/
+nupkg/
+*.nupkg
+*.snupkg
+.vs/
+.vscode/
+*.user
+*.suo
+TestResults/
+.DS_Store

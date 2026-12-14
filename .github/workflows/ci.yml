@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build (Release)
+        run: dotnet build -c Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test -c Release --no-build --verbosity normal
+
+      - name: Pack NuGet package
+        run: dotnet pack src/Autotouch/Autotouch.csproj -c Release --no-build -o ./nupkg
+
+      - name: Verify .nupkg contents
+        run: |
+          set -euo pipefail
+          NUPKG=$(ls ./nupkg/Autotouch.*.nupkg | head -n 1)
+          echo "Inspecting $NUPKG"
+          unzip -l "$NUPKG"
+          unzip -l "$NUPKG" | grep -E "[[:space:]]README\.md$"
+          unzip -l "$NUPKG" | grep -E "[[:space:]]icon\.png$"
+          unzip -l "$NUPKG" | grep -E "[[:space:]]Autotouch\.nuspec$"
