@@ -6,7 +6,7 @@
 
 Official .NET SDK for [Autotouch AI](https://www.autotouch.ai).
 
-Autotouch is an outbound harness for B2B sales teams: one tool to find your best leads and run multichannel outreach across email, phone calls, and LinkedIn, with a parallel dialer (up to 6 lines at once) and a unified inbox. AI agents research accounts, find verified work emails and mobile numbers, build lists, and draft sequences. Reps approve every email and message before it goes out.
+Autotouch is the outbound harness that puts account research, buying signals, verified emails and mobile numbers, multichannel sequences, a parallel dialer (up to 6 lines at once), and a unified inbox in one workspace—so both AI agents and reps work from the full context, whether you automate outreach or keep rep approval in the loop.
 
 - **Zero external runtime dependencies** — built on `System.Net.Http.HttpClient` and `System.Text.Json`.
 - **Typed requests, responses, and exceptions** — handle authentication and API errors with `AutotouchAuthException` and `AutotouchApiException`.
