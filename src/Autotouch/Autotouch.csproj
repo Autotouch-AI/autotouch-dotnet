@@ -9,10 +9,10 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
     <PackageId>Autotouch</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Autotouch AI</Authors>
     <Company>Autotouch AI</Company>
-    <Description>Official .NET SDK for Autotouch AI — AI-first sales engagement platform.</Description>
+    <Description>Official .NET SDK for Autotouch AI — AI-first sales engagement platform that brings account research, buying signals, verified contacts, sequences, a parallel dialer (up to 6 lines), and CRM history into one workspace.</Description>
     <PackageTags>autotouch;sales-engagement;outbound;crm;leads;sdk;api</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://www.autotouch.ai</PackageProjectUrl>
